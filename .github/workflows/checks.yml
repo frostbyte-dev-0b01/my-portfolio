@@ -43,6 +43,15 @@ jobs:
         # Rules live in .htmlvalidate.json
         run: npx --yes html-validate@9 index.html resume.html 'projects/*.html'
 
+  assets:
+    name: Asset versions
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: CSS/JS ?v= versions match file contents
+        # Fix locally with: python3 tools/stamp_assets.py
+        run: python3 tools/stamp_assets.py --check
+
   resume-pdf:
     name: Résumé PDF up to date
     if: github.event_name == 'pull_request'

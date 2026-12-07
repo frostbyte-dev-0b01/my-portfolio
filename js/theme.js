@@ -47,6 +47,16 @@
 		updateButtons();
 	}
 
+	// Only offer the toggle when it can work: the browser must support
+	// light-dark() (Safari < 17.5 does not), and the current css/style.css must
+	// be loaded (it sets --theme-toggle-ready). Otherwise the button stays hidden
+	// and the site simply follows the OS setting.
+	var supported =
+		window.CSS && CSS.supports && CSS.supports("color", "light-dark(#000, #fff)");
+	var cssReady =
+		getComputedStyle(root).getPropertyValue("--theme-toggle-ready").trim() === "1";
+	if (!supported || !cssReady) return;
+
 	buttons.forEach(function (button) {
 		button.hidden = false;
 		button.addEventListener("click", function () {

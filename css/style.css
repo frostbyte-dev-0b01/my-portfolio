@@ -137,20 +137,26 @@ img { max-width: 100%; height: auto; display: block; }
 .site-nav a { color: var(--muted); background-image: none; }
 .site-nav a:hover { color: var(--fg); }
 
-/* Theme toggle button (hidden until js/theme.js runs) */
+/* Theme toggle button (hidden until js/theme.js runs). The padding gives a
+   32px click target; the negative margin keeps the 14px icon aligned. */
+:root { --theme-toggle-ready: 1; }  /* lets js/theme.js confirm this CSS loaded */
 .theme-toggle {
+  appearance: none;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   align-self: center;
-  padding: 0.25rem;
-  margin: -0.25rem;
+  padding: 0.5625rem;
+  margin: -0.5625rem;
   border: 0;
-  border-radius: 4px;
-  background: none;
+  border-radius: 6px;
+  background: transparent;
   color: var(--muted);
+  font: inherit;
+  line-height: 0;
   cursor: pointer;
 }
-.theme-toggle:hover { color: var(--fg); }
+.theme-toggle:hover { color: var(--fg); background: var(--accent-soft); }
 .theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .theme-toggle[hidden] { display: none; }
 
