@@ -1,24 +1,66 @@
-# my-portfolio
+# Joseph Moramarco — Portfolio
 
-Personal portfolio site. Hand-written HTML and CSS, no build step, no JavaScript.
+[![Checks](https://github.com/frostbyte-dev-0b01/my-portfolio/actions/workflows/checks.yml/badge.svg)](https://github.com/frostbyte-dev-0b01/my-portfolio/actions/workflows/checks.yml)
+
+Source for my personal site: **[frostbyte-dev-0b01.github.io/my-portfolio](https://frostbyte-dev-0b01.github.io/my-portfolio/)**
+
+I'm a senior software engineer at the Johns Hopkins University Applied Physics Laboratory, working on modeling, simulation, and autonomy software in C++ and Python. The site covers selected work, personal projects, and my [résumé](https://frostbyte-dev-0b01.github.io/my-portfolio/resume.html).
+
+[![Screenshot of the site](.github/screenshot.png)](https://frostbyte-dev-0b01.github.io/my-portfolio/)
+
+## Approach
+
+The site is deliberately small:
+
+- **Hand-written HTML and CSS.** No framework, no build step, no JavaScript.
+- **No runtime dependencies.** Fonts ([IBM Plex](https://github.com/IBM/plex)) are self-hosted, so pages make no third-party requests.
+- **One stylesheet.** Design tokens (colors, type scale, spacing) are defined at the top of `css/style.css`. Dark mode follows the system setting.
+- **Single-source résumé.** `resume.html` is both the web résumé and the source of the PDF, so the two never drift apart.
+
+## Structure
 
 ```
-index.html               home page: intro, work, projects, experience, contact
-resume.html              résumé (web version, and the source of the PDF)
-projects/_template.html  case-study template: copy to projects/<name>.html
-css/style.css            site stylesheet; design tokens are at the top
-css/resume.css           résumé layout and print rules
-assets/fonts/            self-hosted IBM Plex Sans / Mono (SIL OFL, see OFL.txt)
-assets/*.pdf             generated résumé PDF
-tools/                   optional helper to regenerate the PDF
+index.html               Home page: intro, work, projects, experience, contact
+resume.html              Résumé (web version and PDF source)
+projects/_template.html  Template for project case-study pages
+css/style.css            Site styles and design tokens
+css/resume.css           Résumé layout and print rules
+assets/                  Fonts, images, and the generated résumé PDF
+tools/                   Helper script to regenerate the PDF
+.github/workflows/       CI checks
 ```
 
-**Preview locally:** open `index.html` in a browser, or run `python3 -m http.server` and visit http://localhost:8000.
+## Local development
 
-**Update the résumé PDF:** edit `resume.html`, then either
-- open it in Chrome → Print → Save as PDF (paper: Letter, margins: None), saving to `assets/Joseph-Moramarco-Resume.pdf`, or
-- run `node tools/build-resume-pdf.js` (requires Playwright).
+No setup required. Open `index.html` in a browser, or serve the folder:
 
-**Deploy:** GitHub Settings → Pages → "Deploy from a branch" → `main` / root.
+```sh
+python3 -m http.server
+# then visit http://localhost:8000
+```
 
-**Checks (GitHub Actions):** `.github/workflows/checks.yml` checks every link and local file and lints the HTML (rules in `.htmlvalidate.json`) on pushes to `main`, on pull requests, and weekly. On pull requests it also fails if `resume.html` or `css/resume.css` changed without a regenerated PDF.
+### Updating the résumé PDF
+
+After editing `resume.html` or `css/resume.css`, regenerate `assets/Joseph-Moramarco-Resume.pdf` with either:
+
+- **Browser:** open `resume.html` in Chrome → Print → Save as PDF (paper: Letter, margins: None).
+- **Script:** `node tools/build-resume-pdf.js` (requires [Playwright](https://playwright.dev/)).
+
+## Checks
+
+[`checks.yml`](.github/workflows/checks.yml) runs on pull requests, on pushes to `main`, and weekly:
+
+| Check | Purpose |
+|---|---|
+| Links | Verifies every internal file and external URL with [lychee](https://github.com/lycheeverse/lychee), including the live site. |
+| HTML lint | Validates markup with [html-validate](https://html-validate.org/) (rules in `.htmlvalidate.json`). |
+| Résumé PDF | On pull requests, fails if the résumé source changed but the PDF was not regenerated. |
+
+## Deployment
+
+Served by GitHub Pages from the root of `main`. Every merge to `main` deploys automatically.
+
+## License
+
+Site content, including text, résumé, and images, © Joseph Moramarco. All rights reserved.
+IBM Plex fonts are licensed under the [SIL Open Font License 1.1](assets/fonts/OFL.txt).
