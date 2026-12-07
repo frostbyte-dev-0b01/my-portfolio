@@ -16,17 +16,20 @@ jobs:
     name: Links
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Check links and local files
         uses: lycheeverse/lychee-action@v2
         with:
           # Local paths (CSS, fonts, PDF, images) and external URLs.
-          # LinkedIn blocks automated requests, so it is skipped.
+          # Skipped: LinkedIn (blocks automated requests) and this site's own
+          # Pages URL (its files are already checked locally, and it 404s
+          # until the first deploy).
           args: >-
             --no-progress
             --max-retries 3
             --exclude 'linkedin\.com'
+            --exclude 'frostbyte-dev-0b01\.github\.io/my-portfolio'
             './**/*.html'
           fail: true
 
@@ -34,8 +37,8 @@ jobs:
     name: HTML lint
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
       - name: Validate HTML
@@ -47,7 +50,7 @@ jobs:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
 
