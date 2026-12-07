@@ -35,12 +35,15 @@
   --sans: "Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
-  --bg: #f7f7f5;
-  --fg: #16181a;
-  --muted: #5f6368;
-  --rule: #dcdcd8;
-  --accent: #1f5fd1;
-  --accent-soft: #1f5fd114;
+  /* Colors: light-dark(light value, dark value). The browser picks one from
+     the OS setting, or from data-theme when the visitor uses the toggle. */
+  color-scheme: light dark;
+  --bg: light-dark(#f7f7f5, #111315);
+  --fg: light-dark(#16181a, #e6e6e3);
+  --muted: light-dark(#5f6368, #9a9ea3);
+  --rule: light-dark(#dcdcd8, #2a2d31);
+  --accent: light-dark(#1f5fd1, #7aa5ff);
+  --accent-soft: light-dark(#1f5fd114, #7aa5ff1a);
 
   --step--1: 0.8125rem;  /* 13px — mono labels */
   --step-0: 1rem;        /* 16px — body */
@@ -57,16 +60,9 @@
   --label: 9rem;         /* left label column */
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #111315;
-    --fg: #e6e6e3;
-    --muted: #9a9ea3;
-    --rule: #2a2d31;
-    --accent: #7aa5ff;
-    --accent-soft: #7aa5ff1a;
-  }
-}
+/* Set by the theme toggle (js/theme.js); absent = follow the OS. */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 
 /* 3. Base */
 *, *::before, *::after { box-sizing: border-box; }
@@ -140,6 +136,23 @@ img { max-width: 100%; height: auto; display: block; }
 }
 .site-nav a { color: var(--muted); background-image: none; }
 .site-nav a:hover { color: var(--fg); }
+
+/* Theme toggle button (hidden until js/theme.js runs) */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  padding: 0.25rem;
+  margin: -0.25rem;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+.theme-toggle:hover { color: var(--fg); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-toggle[hidden] { display: none; }
 
 .intro { padding: var(--space-5) 0 var(--space-4); }
 .intro h1 {
@@ -315,7 +328,7 @@ figcaption {
 /* 6. Print — résumé-friendly */
 @media print {
   :root { --bg: #fff; --fg: #000; --muted: #444; --rule: #ccc; --accent: #000; }
-  .site-nav, .links, .back { display: none; }
+  .site-nav, .links, .back, .theme-toggle { display: none; }
   .page { padding: 0; max-width: none; }
   a { background-image: none; }
   .section { break-inside: avoid; }

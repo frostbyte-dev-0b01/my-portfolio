@@ -15,6 +15,7 @@
 
 .sheet {
   /* The résumé is always light, even in dark mode, like paper. */
+  color-scheme: light;
   --bg: #ffffff;
   --fg: #16181a;
   --muted: #5f6368;
@@ -128,3 +129,5 @@
   .sheet { box-shadow: none; margin: 0; max-width: none; min-height: 0; }
   .r-section { break-inside: avoid; }
 }
+
+.resume-toolbar-end { display: inline-flex; align-items: center; gap: var(--space-3); }
