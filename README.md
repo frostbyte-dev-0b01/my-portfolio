@@ -27,7 +27,7 @@ css/style.css            Site styles and design tokens
 css/resume.css           Résumé layout and print rules
 js/theme.js              Light/dark theme toggle
 assets/                  Fonts, images, and the generated résumé PDF
-tools/                   Helper script to regenerate the PDF
+tools/                   Helper scripts: résumé PDF, asset versions
 .github/workflows/       CI checks
 ```
 
@@ -47,6 +47,14 @@ After editing `resume.html` or `css/resume.css`, regenerate `assets/Joseph-Moram
 - **Browser:** open `resume.html` in Chrome → Print → Save as PDF (paper: Letter, margins: None).
 - **Script:** `node tools/build-resume-pdf.js` (requires [Playwright](https://playwright.dev/)).
 
+### After changing CSS or JavaScript
+
+Pages link stylesheets and scripts with a version taken from the file's contents (`css/style.css?v=1a2b3c4d`). Each change gets a new URL, so returning visitors never get a stale cached copy. After editing a `.css` or `.js` file, run:
+
+```sh
+python3 tools/stamp_assets.py
+```
+
 ## Checks
 
 [`checks.yml`](.github/workflows/checks.yml) runs on pull requests, on pushes to `main`, and weekly:
@@ -55,6 +63,7 @@ After editing `resume.html` or `css/resume.css`, regenerate `assets/Joseph-Moram
 |---|---|
 | Links | Verifies every internal file and external URL with [lychee](https://github.com/lycheeverse/lychee), including the live site. |
 | HTML lint | Validates markup with [html-validate](https://html-validate.org/) (rules in `.htmlvalidate.json`). |
+| Asset versions | Checks that each page's CSS/JS links carry the right `?v=` version (see below). |
 | Résumé PDF | On pull requests, fails if the résumé source changed but the PDF was not regenerated. |
 
 ## Deployment
