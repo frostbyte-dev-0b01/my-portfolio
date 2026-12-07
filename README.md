@@ -21,4 +21,4 @@ tools/                   optional helper to regenerate the PDF
 
 **Deploy:** GitHub Settings → Pages → "Deploy from a branch" → `main` / root.
 
-**Checks (GitHub Actions):** `.github/workflows/checks.yml` checks every link and local file on pushes to `main`, on pull requests, and weekly. On pull requests it also fails if `resume.html` or `css/resume.css` changed without a regenerated PDF.
+**Checks (GitHub Actions):** `.github/workflows/checks.yml` checks every link and local file and lints the HTML (rules in `.htmlvalidate.json`) on pushes to `main`, on pull requests, and weekly. On pull requests it also fails if `resume.html` or `css/resume.css` changed without a regenerated PDF.

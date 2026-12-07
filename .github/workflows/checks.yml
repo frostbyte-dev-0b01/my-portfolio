@@ -30,6 +30,18 @@ jobs:
             './**/*.html'
           fail: true
 
+  html:
+    name: HTML lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate HTML
+        # Rules live in .htmlvalidate.json
+        run: npx --yes html-validate@9 index.html resume.html 'projects/*.html'
+
   resume-pdf:
     name: Résumé PDF up to date
     if: github.event_name == 'pull_request'
