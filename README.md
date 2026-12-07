@@ -12,9 +12,9 @@ I'm a senior software engineer at the Johns Hopkins University Applied Physics L
 
 The site is deliberately small:
 
-- **Hand-written HTML and CSS.** No framework, no build step, no JavaScript.
+- **Hand-written HTML and CSS.** No framework and no build step. The only JavaScript is a small, optional light/dark toggle (`js/theme.js`).
 - **No runtime dependencies.** Fonts ([IBM Plex](https://github.com/IBM/plex)) are self-hosted, so pages make no third-party requests.
-- **One stylesheet.** Design tokens (colors, type scale, spacing) are defined at the top of `css/style.css`. Dark mode follows the system setting.
+- **One stylesheet.** Design tokens (colors, type scale, spacing) are defined at the top of `css/style.css`. Colors follow the system light/dark setting by default, and the toggle can override it.
 - **Single-source résumé.** `resume.html` is both the web résumé and the source of the PDF, so the two never drift apart.
 
 ## Structure
@@ -25,6 +25,7 @@ resume.html              Résumé (web version and PDF source)
 projects/_template.html  Template for project case-study pages
 css/style.css            Site styles and design tokens
 css/resume.css           Résumé layout and print rules
+js/theme.js              Light/dark theme toggle
 assets/                  Fonts, images, and the generated résumé PDF
 tools/                   Helper script to regenerate the PDF
 .github/workflows/       CI checks
