@@ -22,14 +22,12 @@ jobs:
         uses: lycheeverse/lychee-action@v2
         with:
           # Local paths (CSS, fonts, PDF, images) and external URLs.
-          # Skipped: LinkedIn (blocks automated requests) and this site's own
-          # Pages URL (its files are already checked locally, and it 404s
-          # until the first deploy).
+          # The live Pages URL is checked too, so the weekly run also confirms
+          # the site is still deployed. LinkedIn blocks automated requests.
           args: >-
             --no-progress
             --max-retries 3
             --exclude 'linkedin\.com'
-            --exclude 'frostbyte-dev-0b01\.github\.io/my-portfolio'
             './**/*.html'
           fail: true
 
