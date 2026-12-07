@@ -16,7 +16,7 @@ tools/                   optional helper to regenerate the PDF
 **Preview locally:** open `index.html` in a browser, or run `python3 -m http.server` and visit http://localhost:8000.
 
 **Update the résumé PDF:** edit `resume.html`, then either
-- open it in Chrome → Print → Save as PDF (paper: Letter, margins: None), saving to `assets/Joey-Moramarco-Resume.pdf`, or
+- open it in Chrome → Print → Save as PDF (paper: Letter, margins: None), saving to `assets/Joseph-Moramarco-Resume.pdf`, or
 - run `node tools/build-resume-pdf.js` (requires Playwright).
 
 **Deploy:** GitHub Settings → Pages → "Deploy from a branch" → `main` / root.

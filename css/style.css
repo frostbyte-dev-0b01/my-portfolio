@@ -327,3 +327,17 @@ figcaption {
 
 /* Keep underlines tight on links inside list rows */
 .list li > a { justify-self: end; align-self: baseline; line-height: 1.4; color: var(--fg); }
+
+/* Entry with a screenshot beside it (stacks on small screens) */
+.entry-media { display: grid; grid-template-columns: 1fr 9rem; gap: var(--space-3); align-items: start; }
+.entry-media .shot { background-image: none; display: block; }
+.entry-media .shot img {
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  transition: transform 150ms ease;
+}
+.entry-media .shot:hover img { transform: translateY(-2px); }
+@media (max-width: 40rem) {
+  .entry-media { grid-template-columns: 1fr; }
+  .entry-media .shot { max-width: 12rem; }
+}
