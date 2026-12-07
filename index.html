@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Joseph Moramarco — Software Engineer</title>
+  <meta name="description" content="Joseph Moramarco is a senior software engineer at the Johns Hopkins University Applied Physics Laboratory, building modeling, simulation, and autonomy software in C++ and Python.">
+  <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="page">
+
+    <header class="site-header">
+      <a class="name" href="./">Joseph Moramarco</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#work">Work</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="intro">
+        <h1>Software engineer building modeling, simulation, and autonomy software.</h1>
+        <p>
+          I'm a senior software engineer at the Johns Hopkins University Applied
+          Physics Laboratory. Since 2019 I've built C++ and Python software for
+          Navy and Army programs, from weapon-system models used in fleet analysis
+          to an autonomy SDK delivered to industry. I also lead small teams and the
+          tooling and verification work that keeps simulation results trustworthy.
+        </p>
+      </section>
+
+      <!-- ============================================================
+           01 — Professional work
+           ============================================================ -->
+      <section class="section" id="work">
+        <h2 class="section-label"><span class="num">01</span>Work</h2>
+        <div>
+          <p class="section-note">
+            Selected work at Johns Hopkins APL. Code is not public; I'm happy to
+            discuss details where appropriate.
+          </p>
+
+          <article class="entry">
+            <div class="entry-head">
+              <h3>UMAA developer SDK</h3>
+            </div>
+            <p>
+              Built and delivered a C++ software development kit for the Unmanned
+              Maritime Autonomy Architecture (UMAA), the Navy's standard for how
+              autonomous vessel components communicate. The SDK gives industry
+              developers a working starting point: a reference implementation of
+              autonomous navigation built on DDS messaging, plus a visual demo
+              component that shows the system operating end to end.
+            </p>
+            <dl class="spec">
+              <dt>Role</dt><dd>Developer</dd>
+              <dt>Domain</dt><dd>Maritime autonomy · middleware</dd>
+              <dt>Stack</dt><dd>C++ · DDS</dd>
+            </dl>
+          </article>
+
+          <article class="entry">
+            <div class="entry-head">
+              <h3>Headborne Equipment Tradespace</h3>
+            </div>
+            <p>
+              Led development of a Python desktop application that uses OpenSim
+              musculoskeletal modeling to predict the muscular strain that custom
+              helmet designs place on the wearer. It lets engineers compare
+              equipment configurations by their physical cost to the user before
+              anything is built. A paper on our methodology was submitted to the
+              2025 Personal Armour Systems Symposium (PASS).
+            </p>
+            <dl class="spec">
+              <dt>Role</dt><dd>Lead developer</dd>
+              <dt>Domain</dt><dd>Biomechanics · design tradespace</dd>
+              <dt>Stack</dt><dd>Python · OpenSim · desktop UI</dd>
+            </dl>
+          </article>
+
+          <article class="entry">
+            <div class="entry-head">
+              <h3>AEGIS C&amp;DSim models</h3>
+            </div>
+            <p>
+              Built C++ models for multiple baselines of C&amp;DSim, the simulation
+              of the AEGIS Weapon System's Command &amp; Decision component. The models
+              support improvements to the tactical system and quick-turn analysis
+              for ships in the active fleet.
+            </p>
+            <dl class="spec">
+              <dt>Role</dt><dd>Developer</dd>
+              <dt>Domain</dt><dd>Combat-system modeling &amp; simulation</dd>
+              <dt>Stack</dt><dd>C++</dd>
+            </dl>
+          </article>
+
+          <article class="entry">
+            <div class="entry-head">
+              <h3>C&amp;DSim tools, analysis &amp; V&amp;V</h3>
+            </div>
+            <p>
+              Built the Python tools the team uses to analyze simulation output, and
+              led the team's tools development and verification &amp; validation
+              efforts. I wrote a long-term plan for the team's tooling needs and ran
+              the work with Agile practices.
+            </p>
+            <dl class="spec">
+              <dt>Role</dt><dd>Tools development lead · V&amp;V lead</dd>
+              <dt>Domain</dt><dd>Data analysis · verification &amp; validation</dd>
+              <dt>Stack</dt><dd>Python · pandas · matplotlib</dd>
+            </dl>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           02 — Personal projects
+           ============================================================ -->
+      <section class="section" id="projects">
+        <h2 class="section-label"><span class="num">02</span>Projects</h2>
+        <div>
+          <article class="entry entry-media">
+            <div>
+              <div class="entry-head">
+                <h3><a href="https://dailyrunes.com">Runes</a></h3>
+                <span class="entry-date">2026–present</span>
+              </div>
+              <p>
+                A free daily word puzzle I built with my brother Dan, who edits
+                the puzzles. Players find hidden words in rotating rings of
+                letters to unlock three seals. A new puzzle has gone out every
+                day since February 2026, including puzzles submitted by players.
+              </p>
+              <p>
+                Built in Godot and exported to WebAssembly, with Netlify serverless
+                functions for Google sign-in and progress that syncs across
+                devices, plus a puzzle archive, an interactive tutorial, and
+                load-time telemetry.
+              </p>
+              <ul class="tags">
+                <li>Godot</li><li>WebAssembly</li><li>Netlify Functions</li><li>Google Sign-In</li>
+              </ul>
+              <div class="links">
+                <a href="https://dailyrunes.com">Play today's puzzle</a>
+              </div>
+            </div>
+            <a class="shot" href="https://dailyrunes.com" aria-label="Play Runes">
+              <img src="assets/runes-screenshot.webp" width="480" height="960"
+                   alt="A Runes puzzle in progress: two of three seals solved, with the found words highlighted in green and orange on the letter rings" loading="lazy">
+            </a>
+          </article>
+
+          <article class="entry">
+            <div class="entry-head">
+              <h3>Numerai data science tournament</h3>
+            </div>
+            <p>
+              Machine-learning models for Numerai's tournament, which scores
+              predictions of 20-day stock returns on obfuscated data. My focus is
+              finding novel signal rather than retuning well-known features.
+            </p>
+            <ul class="tags">
+              <li>Python</li><li>pandas</li><li>Machine learning</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           03 — Experience
+           ============================================================ -->
+      <section class="section" id="experience">
+        <h2 class="section-label"><span class="num">03</span>Experience</h2>
+        <div>
+          <ul class="list">
+            <li>
+              <span>Senior Software Engineer · Johns Hopkins APL</span>
+              <span class="meta">20XX–now</span>
+            </li>
+            <li>
+              <span>Software Engineer · Johns Hopkins APL</span>
+              <span class="meta">2019–20XX</span>
+            </li>
+            <li>
+              <span>M.S. Engineering Management · Johns Hopkins University</span>
+              <span class="meta">2024</span>
+            </li>
+            <li>
+              <span>B.S. Computer Science · Cornell University</span>
+              <span class="meta">2018</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           04 — Contact
+           ============================================================ -->
+      <section class="section" id="contact">
+        <h2 class="section-label"><span class="num">04</span>Contact</h2>
+        <div>
+          <ul class="list">
+            <li>
+              <span>Location</span>
+              <span class="meta">Baltimore, MD</span>
+            </li>
+            <li>
+              <span>Email</span>
+              <a class="meta" href="mailto:jpmoramarco@gmail.com">jpmoramarco@gmail.com</a>
+            </li>
+            <li>
+              <span>GitHub</span>
+              <a class="meta" href="https://github.com/frostbyte-dev-0b01">frostbyte-dev-0b01</a>
+            </li>
+            <!-- TODO: add LinkedIn
+            <li>
+              <span>LinkedIn</span>
+              <a class="meta" href="https://www.linkedin.com/in/your-handle">in/your-handle</a>
+            </li>
+            -->
+            <li>
+              <span>Résumé</span>
+              <span class="meta"><a href="resume.html">Web</a> · <a href="assets/Joseph-Moramarco-Resume.pdf">PDF</a></span>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>© 2026 Joseph Moramarco</span>
+    </footer>
+
+  </div>
+</body>
+</html>

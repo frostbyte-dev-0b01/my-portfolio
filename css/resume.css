@@ -1,0 +1,130 @@
+/* Résumé page — builds on style.css (fonts, tokens, .spec).
+   On screen: a letter-size sheet. In print: exactly one US Letter page. */
+
+.resume-page { background: var(--bg); }
+
+.resume-toolbar {
+  max-width: 8.5in;
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-3) var(--space-2);
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: var(--step--1);
+}
+
+.sheet {
+  /* The résumé is always light, even in dark mode, like paper. */
+  --bg: #ffffff;
+  --fg: #16181a;
+  --muted: #5f6368;
+  --rule: #dcdcd8;
+  --accent: #1f5fd1;
+
+  background: var(--bg);
+  color: var(--fg);
+  max-width: 8.5in;
+  min-height: 11in;
+  margin: 0 auto var(--space-5);
+  padding: 0.6in 0.65in;
+  box-shadow: 0 1px 3px #0000001f, 0 8px 24px #00000014;
+  font-size: 10pt;
+  line-height: 1.45;
+}
+
+.sheet a { color: inherit; background-image: none; }
+.sheet a:hover { color: var(--accent); }
+
+/* Header */
+.r-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1.5px solid var(--fg);
+}
+.r-header h1 { font-size: 22pt; letter-spacing: -0.01em; line-height: 1.1; }
+.r-title {
+  font-family: var(--mono);
+  font-size: 9.5pt;
+  color: var(--accent);
+  margin: 0.3rem 0 0;
+}
+.r-contact {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  text-align: right;
+  font-family: var(--mono);
+  font-size: 8.5pt;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* Sections: label column + content, mirroring the site */
+.r-section {
+  display: grid;
+  grid-template-columns: 1.15in 1fr;
+  gap: 0.25in;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.r-section:last-child { border-bottom: none; }
+.r-section h2 {
+  font-family: var(--mono);
+  font-size: 8.5pt;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  padding-top: 0.1rem;
+}
+.r-section p { margin: 0 0 0.35rem; }
+
+.r-item + .r-item { margin-top: 0.6rem; }
+.r-compact + .r-compact { margin-top: 0.2rem; }
+.r-item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+.r-item h3 { font-size: 10.5pt; }
+.r-compact h3 { font-weight: 400; font-size: 10pt; }
+.r-date, .r-item-sub {
+  font-family: var(--mono);
+  font-size: 8.5pt;
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.r-item-sub {
+  display: flex;
+  justify-content: space-between;
+  margin: 0.1rem 0 0.4rem;
+}
+.r-item ul { margin: 0.3rem 0 0; padding-left: 1rem; }
+.r-item li { margin-bottom: 0.3rem; padding-left: 0.15rem; }
+.r-item li::marker { color: var(--muted); }
+.r-item li strong { font-weight: 600; }
+
+.r-skills { margin: 0; font-size: 8.5pt; }
+
+/* Small screens: stack everything */
+@media (max-width: 40rem) {
+  .sheet { padding: var(--space-3) var(--space-2); min-height: 0; box-shadow: none; font-size: 0.9375rem; }
+  .r-header { flex-direction: column; align-items: flex-start; }
+  .r-contact { text-align: left; }
+  .r-section { grid-template-columns: 1fr; gap: 0.5rem; }
+  .r-item-head, .r-item-sub { flex-wrap: wrap; }
+}
+
+/* Print / PDF */
+@page { size: letter; margin: 0; }
+@media print {
+  .resume-toolbar { display: none; }
+  .resume-page { background: #fff; }
+  .sheet { box-shadow: none; margin: 0; max-width: none; min-height: 0; }
+  .r-section { break-inside: avoid; }
+}

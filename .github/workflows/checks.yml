@@ -1,0 +1,67 @@
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 13 * * 1"   # Mondays, catches external links that rot on their own
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    name: Links
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Check links and local files
+        uses: lycheeverse/lychee-action@v2
+        with:
+          # Local paths (CSS, fonts, PDF, images) and external URLs.
+          # Skipped: LinkedIn (blocks automated requests) and this site's own
+          # Pages URL (its files are already checked locally, and it 404s
+          # until the first deploy).
+          args: >-
+            --no-progress
+            --max-retries 3
+            --exclude 'linkedin\.com'
+            --exclude 'frostbyte-dev-0b01\.github\.io/my-portfolio'
+            './**/*.html'
+          fail: true
+
+  html:
+    name: HTML lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Validate HTML
+        # Rules live in .htmlvalidate.json
+        run: npx --yes html-validate@9 index.html resume.html 'projects/*.html'
+
+  resume-pdf:
+    name: Résumé PDF up to date
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Require a regenerated PDF when the résumé source changes
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          changed=$(git diff --name-only "$BASE" "$HEAD")
+          if grep -qxE 'resume\.html|css/resume\.css' <<<"$changed" && ! grep -qx 'assets/Joseph-Moramarco-Resume.pdf' <<<"$changed"; then
+            echo "::error file=resume.html::The résumé source changed but assets/Joseph-Moramarco-Resume.pdf did not. Regenerate it (see README)."
+            exit 1
+          fi
+          echo "OK"
