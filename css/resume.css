@@ -34,7 +34,9 @@
 }
 
 .sheet a { color: inherit; background-image: none; }
-.sheet a:hover { color: var(--accent); }
+@media (hover: hover) {
+  .sheet a:hover { color: var(--accent); }
+}
 
 /* Header */
 .r-header {

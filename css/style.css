@@ -69,6 +69,11 @@
 
 html { -webkit-text-size-adjust: 100%; }
 
+/* Smooth scrolling for in-page links, unless the visitor prefers reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
 body {
   margin: 0;
   background: var(--bg);
@@ -93,7 +98,9 @@ a {
   background-repeat: no-repeat;
   transition: background-size 150ms ease;
 }
-a:hover { background-size: 0 1px; background-position: 100% 100%; }
+@media (hover: hover) {
+  a:hover { background-size: 0 1px; background-position: 100% 100%; }
+}
 a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
@@ -123,6 +130,27 @@ img { max-width: 100%; height: auto; display: block; }
   padding-bottom: var(--space-3);
   border-bottom: 1px solid var(--rule);
 }
+/* Section targets land a little below the top of the viewport. */
+.section { scroll-margin-top: var(--space-2); }
+
+/* Sticky header only where there is room for it: wide enough for a one-line
+   header and tall enough to spare the space. Phones (portrait or landscape)
+   keep a header that scrolls away. The header's own top padding replaces part
+   of the page padding, so it looks identical before scrolling. */
+@media (min-width: 40rem) and (min-height: 32rem) {
+  .page { padding-top: calc(var(--space-5) - var(--space-3)); }
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    padding-top: var(--space-3);
+    background: var(--bg);
+  }
+  /* Just under the header height (~4.7rem), so the section's top rule
+     tucks behind the header's own divider instead of doubling it. */
+  .section { scroll-margin-top: 4.5rem; }
+}
+
 .site-header .name {
   font-weight: 600;
   color: var(--fg);
@@ -135,7 +163,9 @@ img { max-width: 100%; height: auto; display: block; }
   font-size: var(--step--1);
 }
 .site-nav a { color: var(--muted); background-image: none; }
-.site-nav a:hover { color: var(--fg); }
+@media (hover: hover) {
+  .site-nav a:hover { color: var(--fg); }
+}
 
 /* Theme toggle button (hidden until js/theme.js runs). The padding gives a
    32px click target; the negative margin keeps the 14px icon aligned. */
@@ -156,7 +186,9 @@ img { max-width: 100%; height: auto; display: block; }
   line-height: 0;
   cursor: pointer;
 }
-.theme-toggle:hover { color: var(--fg); background: var(--accent-soft); }
+@media (hover: hover) {
+  .theme-toggle:hover { color: var(--fg); background: var(--accent-soft); }
+}
 .theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .theme-toggle[hidden] { display: none; }
 
@@ -226,7 +258,9 @@ img { max-width: 100%; height: auto; display: block; }
 }
 .entry h3 { font-size: var(--step-1); letter-spacing: -0.005em; }
 .entry h3 a { color: var(--fg); background-image: none; }
-.entry h3 a:hover { color: var(--accent); }
+@media (hover: hover) {
+  .entry h3 a:hover { color: var(--accent); }
+}
 .entry-date {
   font-family: var(--mono);
   font-size: var(--step--1);
@@ -341,6 +375,7 @@ figcaption {
 @media print {
   :root { --bg: #fff; --fg: #000; --muted: #444; --rule: #ccc; --accent: #000; }
   .site-nav, .links, .back, .theme-toggle { display: none; }
+  .site-header { position: static; }
   .page { padding: 0; max-width: none; }
   a { background-image: none; }
   .section { break-inside: avoid; }
@@ -362,7 +397,9 @@ figcaption {
   border-radius: 10px;
   transition: transform 150ms ease;
 }
-.entry-media .shot:hover img { transform: translateY(-2px); }
+@media (hover: hover) {
+  .entry-media .shot:hover img { transform: translateY(-2px); }
+}
 @media (max-width: 40rem) {
   .entry-media { grid-template-columns: 1fr; }
   .entry-media .shot { max-width: 12rem; }
