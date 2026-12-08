@@ -4,7 +4,7 @@
 
 Source for my personal site: **[frostbyte-dev-0b01.github.io/my-portfolio](https://frostbyte-dev-0b01.github.io/my-portfolio/)**
 
-I'm a member of the Senior Professional Staff at the Johns Hopkins University Applied Physics Laboratory, working on modeling, simulation, and autonomy software in C++ and Python. The site covers selected work, personal projects, and my [résumé](https://frostbyte-dev-0b01.github.io/my-portfolio/resume.html).
+I'm a senior software engineer at the Johns Hopkins University Applied Physics Laboratory, working on modeling, simulation, and autonomy software in C++ and Python. The site covers selected work, personal projects, and my [résumé](https://frostbyte-dev-0b01.github.io/my-portfolio/resume.html).
 
 [![Screenshot of the site](.github/screenshot.png)](https://frostbyte-dev-0b01.github.io/my-portfolio/)
 
