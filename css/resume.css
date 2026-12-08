@@ -105,6 +105,7 @@
   justify-content: space-between;
   margin: 0.1rem 0 0.4rem;
 }
+.r-item-sub-prev { margin-top: -0.35rem; }
 .r-item ul { margin: 0.3rem 0 0; padding-left: 1rem; }
 .r-item li { margin-bottom: 0.3rem; padding-left: 0.15rem; }
 .r-item li::marker { color: var(--muted); }
